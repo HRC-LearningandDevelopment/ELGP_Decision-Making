@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>ElevenLabs Recording Sheet · Decision Making And Problem Solving</title>
+<script src="dmps-course-data.js"></script>
+<style>
+@font-face{font-family:"Proxima Nova";font-weight:400;src:url("assets/fonts/pn-400.otf") format("opentype")}
+@font-face{font-family:"Proxima Nova";font-weight:600;src:url("assets/fonts/pn-600.otf") format("opentype")}
+@font-face{font-family:"Proxima Nova";font-weight:700;src:url("assets/fonts/pn-700.otf") format("opentype")}
+*{box-sizing:border-box}
+body{margin:0;background:#EEF4F7;font-family:"Proxima Nova","Helvetica Neue",Arial,sans-serif;color:#26384F}
+a{color:#0279A0}
+a:hover{color:#0B1E3A}
+</style>
+</helmet>
+<div style="min-height:100vh;padding:32px 20px 80px;font-size:17px;line-height:1.55">
+  <div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+    <div style="background:#0B1E3A;border-radius:16px;padding:32px 36px;color:#C9D6E4;position:relative;overflow:hidden">
+      <img src="assets/mark-outline.png" alt="" style="position:absolute;right:-30px;top:10px;height:230px;opacity:.25">
+      <div style="position:relative;color:#2DD4C8;font-weight:600;font-size:15px;margin-bottom:10px">Decision Making And Problem Solving · Audio</div>
+      <h1 style="position:relative;color:#FFFFFF;font-size:40px;line-height:1.1;margin:0 0 10px;max-width:14em">ElevenLabs Recording Sheet</h1>
+      <p style="position:relative;margin:0;max-width:34em">{{ clipCount }} clips. You make <strong style="color:#FFFFFF">one audio file per clip</strong>, so {{ clipCount }} downloads in total. The words in [brackets] tell the voice how to sound; paste them in too.</p>
+    </div>
+
+    <div style="background:#FFFFFF;border-radius:16px;padding:28px 32px">
+      <h2 style="font-size:22px;margin:0 0 14px;color:#0B1E3A">How To Do It</h2>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+          <div style="display:flex;gap:16px;align-items:flex-start">
+            <span style="flex:none;width:32px;height:32px;border-radius:50%;background:#0B1E3A;color:#FFFFFF;font-weight:700;display:grid;place-items:center;font-size:15px">{{ s.n }}</span>
+            <div style="padding-top:3px"><strong style="color:#0B1E3A">{{ s.title }}</strong> {{ s.text }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:20px;padding:16px 20px;border-radius:10px;background:#E4F5F9;color:#0B1E3A;font-size:16px"><strong>Use the same 4 voices in every clip.</strong> All are American: Narrator = Matilda. Meera, Team Lead = Jessica. Ravi, Specialist = Chris. Karen, CFO = Sarah.</div>
+      <p style="margin:14px 0 0;font-size:15px;color:#5B6B80">If a screen on ElevenLabs looks different from these steps, send me a screenshot and I’ll guide you.</p>
+    </div>
+
+    <sc-for list="{{ clips }}" as="c" hint-placeholder-count="3">
+      <div style="background:#FFFFFF;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:#0279A0">Clip {{ c.n }} of {{ c.total }} · {{ c.module }}</div>
+            <h2 style="font-size:22px;margin:2px 0 0;color:#0B1E3A">{{ c.title }}</h2>
+          </div>
+          <div style="background:#EEF4F7;border-radius:10px;padding:8px 14px;font-size:14.5px;color:#0B1E3A">Save the file as <strong style="font-family:ui-monospace,Menlo,monospace">{{ c.file }}</strong></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ c.cast }}" as="p">
+            <span style="display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:#EEF4F7;font-size:14px;color:#0B1E3A">
+              <span style="{{ p.st }}">{{ p.ini }}</span>{{ p.name }}
+            </span>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ c.lines }}" as="l">
+            <div style="display:grid;grid-template-columns:28px 120px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 12px;border:1px solid #DAE4EA;border-radius:10px">
+              <span style="font-weight:700;color:#8A97A8;font-size:14px;padding-top:2px">{{ l.n }}</span>
+              <span style="display:flex;align-items:center;gap:8px;font-weight:700;color:#0B1E3A;font-size:15px"><span style="{{ l.dot }}"></span>{{ l.who }}</span>
+              <span style="font-size:15.5px;color:#0B1E3A"><span style="color:#0279A0;font-weight:600">[{{ l.tag }}]</span> {{ l.text }}</span>
+              <button onClick="{{ l.copy }}" style="{{ l.btn }}">{{ l.label }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+
+    <div style="background:#0B1E3A;border-radius:16px;padding:24px 30px;color:#DCE6F0">
+      <h2 style="font-size:20px;margin:0 0 6px;color:#2DD4C8">When All {{ clipCount }} Are Done</h2>
+      <p style="margin:0">Put the {{ clipCount }} files in one folder on your Desktop called <strong style="color:#FFFFFF">elevenlabs</strong> and attach them to the chat. I’ll add them to the course, and the captions will follow the voices automatically.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ready: !!window.DMPS_COURSE, copied: null };
+  componentDidMount() {
+    const t = () => { if (window.DMPS_COURSE) this.setState({ ready: true }); else this._t = setTimeout(t, 50); };
+    t();
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._c); }
+  copy(key, txt) {
+    const done = () => { this.setState({ copied: key }); clearTimeout(this._c); this._c = setTimeout(() => this.setState({ copied: null }), 1500); };
+    try { navigator.clipboard.writeText(txt).then(done, () => { this.fallback(txt); done(); }); } catch (e) { this.fallback(txt); done(); }
+  }
+  fallback(txt) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
+  renderVals() {
+    const steps = [
+      { title: 'Sign up free', text: 'at elevenlabs.io and log in.' },
+      { title: 'Open the dialogue tool.', text: 'Go to Text to Speech and choose the Eleven v3 model. Use the dialogue / multi-speaker option so each line can have its own voice.' },
+      { title: 'Add the lines for one clip,', text: 'in order. For each line, choose that person’s voice, then click Copy on this sheet and paste it in, including the [bracket] words.' },
+      { title: 'Generate and listen.', text: 'If a line sounds off, click regenerate. Each try sounds slightly different.' },
+      { title: 'Download', text: 'the clip as MP3 and rename it to the file name shown on its card, e.g. av-dm-open.mp3.' },
+      { title: 'Repeat', text: 'for every clip on this sheet.' }
+    ].map((s, i) => Object.assign({ n: i + 1 }, s));
+    if (!this.state.ready) return { steps, clips: [], clipCount: '' };
+    const C = window.DMPS_COURSE, SP = C.speakers;
+    const TONE = { cyan: '#05B4E0', teal: '#2DD4C8', amber: '#FFB547', pink: '#FF6F91', violet: '#8B7CF6' };
+    const ini = n => n.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+    const label = sp => SP[sp].name.split(' ')[0];
+    const clips = [];
+    for (const [mid, m] of Object.entries(C.modules)) for (const pg of m.pages) for (const b of pg) if (b.t === 'av') {
+      const cast = b.lines.map(l => l.sp).filter((v, i, a) => a.indexOf(v) === i);
+      clips.push({ n: clips.length + 1, module: m.title, title: b.title, file: b.id + '.mp3',
+        cast: cast.map(sp => ({ name: SP[sp].name + ' · ' + SP[sp].role + (SP[sp].voice ? ' · voice: ' + SP[sp].voice : ''), ini: ini(SP[sp].name), st: { width: 26, height: 26, borderRadius: '50%', background: TONE[SP[sp].tone] || '#2DD4C8', color: '#0B1E3A', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 11 } })),
+        lines: b.lines.map((l, i) => { const key = b.id + i, on = this.state.copied === key, txt = '[' + (l.tag || 'natural') + '] ' + (l.say || l.text);
+          return { n: i + 1, who: label(l.sp), tag: l.tag || 'natural', text: l.say || l.text,
+            dot: { flex: 'none', width: 10, height: 10, borderRadius: '50%', background: TONE[SP[l.sp].tone] || '#2DD4C8' },
+            label: on ? 'Copied ✓' : 'Copy', copy: () => this.copy(key, txt),
+            btn: { minHeight: 36, padding: '6px 14px', borderRadius: 999, border: 0, background: on ? '#D5F5E7' : '#05B4E0', color: on ? '#0E5E3E' : '#0B1E3A', fontWeight: 700, fontSize: 14, cursor: 'pointer', whiteSpace: 'nowrap' } }; }) });
+    }
+    clips.forEach(c => { c.total = clips.length; });
+    return { steps, clips, clipCount: clips.length };
+  }
+}
+</script>
+</body>
+</html>
